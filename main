@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXILE | PAID v1.0 + BOB BOB BYPASS UNDETECTED</title>
+    <style>
+        body { margin:0; padding:0; background:#000; color:#fff; font-family:Arial, sans-serif; overflow:hidden; }
+        nav { position:fixed; top:0; width:100%; background:rgba(0,0,0,0.95); padding:15px; text-align:center; z-index:10; border-bottom:2px solid #0f0; }
+        nav a { color:#0f0; margin:0 30px; text-decoration:none; font-size:20px; font-weight:bold; cursor:pointer; transition:all 0.3s; }
+        nav a:hover, nav a.active { color:#ff0; text-shadow:0 0 20px #ff0; }
+        .tab-content { display:none; padding:100px 40px 40px; height:calc(100vh - 100px); overflow-y:auto; }
+        .tab-content.active { display:block; }
+        .section { width:80%; max-width:900px; margin:0 auto; padding:30px; background:rgba(0,255,0,0.07); border:1px solid #0f0; border-radius:12px; animation:pulse 5s infinite; }
+        #bypass-status { font-size:32px; text-align:center; margin:25px 0; padding:20px; background:rgba(0,0,0,0.7); border:3px solid #0f0; border-radius:12px; animation:glow 2.5s infinite alternate; }
+        ul { list-style:none; padding:0; }
+        li { margin:12px 0; padding:12px; background:rgba(0,0,0,0.6); border-radius:8px; }
+        input { width:90%; padding:14px; margin:12px 0; font-size:17px; border:1px solid #0f0; border-radius:8px; background:#111; color:#0f0; }
+        button { padding:14px 28px; margin:12px 6px; font-size:17px; border:none; border-radius:10px; cursor:pointer; font-weight:bold; transition:all 0.3s; }
+        button.green { background:#0f0; color:#000; }
+        button.green:hover { box-shadow:0 0 30px #0f0; transform:scale(1.06); }
+        button.yellow { background:#ff0; color:#000; }
+        button.yellow:hover { box-shadow:0 0 30px #ff0; transform:scale(1.06); }
+        button.red { background:#f00; color:#fff; }
+        button.red:hover { box-shadow:0 0 30px #f00; transform:scale(1.06); }
+        canvas { position:absolute; top:0; left:0; width:100%; height:100%; z-index:-1; }
+        @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.015); } }
+        @keyframes glow { from { text-shadow:0 0 15px #0f0; } to { text-shadow:0 0 50px #0f0, 0 0 80px #0f0; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <a id="features-link" class="active" onclick="switchTab('features')">Features</a>
+        <a id="buy-link" onclick="switchTab('buy')">Buy / Redeem</a>
+        <a id="admin-link" onclick="switchTab('admin')" style="display:none;">Admin</a>
+        <a href="https://discord.gg/YWf5b8fN" target="_blank">Discord</a>
+    </nav>
+
+    <div id="features" class="tab-content active">
+        <div class="section">
+            <h2>EXILE PAID v1.0 + BOB BOB BYPASS</h2>
+            <div id="bypass-status">BOB BOB BYPASS: UNDETECTED ✅</div>
+            <ul>
+                <li>God Mode | Auto Heal | No Ragdoll | Invisible | Super Jump | No Clip | Super Speed</li>
+                <li>Infinite Stamina | Super Punch | Never Wanted | Police Ignore | Infinite Ammo | Walk on Air | Fly Hack</li>
+                <li>Climb Anything | Stealth Mode | Speed Modifier | Random Outfit | Auto Revive | Clear Blood | Always Clean</li>
+                <li>Remove Body | Anti-AFK | Rewind Position | Custom Scaling | Health/Armor Editor | No Fall Damage | No Knockback</li>
+                <li>Desync | Lag Switch | Phase Walk | Auto Parachute | Movement Randomizer</li>
+                <li>All Weapons | Max All Ammo | Infinite Clip | Explosive/Flame/Freeze Bullets | No Recoil | No Spread | One Tap Kill</li>
+                <li>Vehicle God | Vehicle Speed Hack | Rainbow Car | Auto Fix | Nuke Strike | Slow Motion | City Blackout</li>
+                <li>Player ESP | Thermal Vision | Night Vision | Aimbot | Silent Aim | Triggerbot | Full Configs</li>
+                <li>ESP Loot/Money/Container/Skeleton/Box/Glow/Health/Weapon/Dist/Tracers/Spectator/Admin Alert</li>
+                <li>TP to Waypoint | Streamproof | Panic Reset (Double INSERT) | Heartbeat Spoof | Trigger/Event Block</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="buy" class="tab-content">
+        <div class="section">
+            <h2>Redeem Key - Unlock EXILE</h2>
+            <input type="text" id="key-input" placeholder="Paste your key here">
+            <button class="green" onclick="redeemKey()">Redeem & Unlock</button>
+            <div id="download-area" style="display:none; margin-top:30px;">
+                <p style="color:#0f0; font-size:22px;">Key Accepted - EXILE Ready!</p>
+                <button class="green" onclick="downloadFile()">Download exile.lua</button>
+            </div>
+
+            <div style="margin-top:60px;">
+                <button class="yellow" onclick="document.getElementById('login-form').style.display='block'">Admin Login</button>
+                <div id="login-form" style="display:none; margin-top:20px;">
+                    <input type="text" id="username" placeholder="Username">
+                    <input type="password" id="password" placeholder="Password">
+                    <button class="green" onclick="adminLogin()">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin" class="tab-content">
+        <div class="section">
+            <h2>Admin Key Control</h2>
+            <button class="green" onclick="generateKey()">Generate New Key</button>
+            <p id="new-key-display" style="color:#ff0; font-size:18px; word-break:break-all; margin:20px 0;"></p>
+
+            <h3>Keys (Available / Used)</h3>
+            <ul id="key-list"></ul>
+
+            <button class="red" style="margin-top:40px;" onclick="nukeAllKeys()">NUKE ALL KEYS</button>
+        </div>
+    </div>
+
+    <canvas id="stars-canvas"></canvas>
+
+    <script>
+        // Stars exploding like servers on panic reset
+        const canvas = document.getElementById('stars-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let stars = [];
+        for (let i = 0; i < 180; i++) stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*3+0.6, s:Math.random()*3.5+1});
+        function animate() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            stars.forEach(s => {
+                ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fillStyle='#0f0'; ctx.fill();
+                s.x += s.s; if (s.x > canvas.width) s.x = 0;
+                if (Math.random() < 0.004) {
+                    for (let j = 0; j < 18; j++) {
+                        ctx.beginPath();
+                        ctx.arc(s.x + Math.random()*50-25, s.y + Math.random()*50-25, 2.2, 0, Math.PI*2);
+                        ctx.fillStyle = ['#0f0','#ff0','#f00','#00f'][Math.floor(Math.random()*4)];
+                        ctx.fill();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            document.getElementById(tabId + '-link').classList.add('active');
+        }
+
+        let keys = JSON.parse(localStorage.getItem('exileKeysV2')) || [];
+        let accessGranted = false;
+
+        function saveKeys() { localStorage.setItem('exileKeysV2', JSON.stringify(keys)); }
+
+        function updateKeyList() {
+            const list = document.getElementById('key-list');
+            list.innerHTML = '';
+            keys.forEach((item, i) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span style="${item.used ? 'color:#f66;text-decoration:line-through;' : ''}">${item.key} ${item.used ? '(USED)' : '(AVAILABLE)'}</span>`;
+                if (!item.used) {
+                    const btn = document.createElement('button');
+                    btn.textContent = 'Delete';
+                    btn.className = 'red';
+                    btn.onclick = () => { keys.splice(i,1); saveKeys(); updateKeyList(); };
+                    li.appendChild(btn);
+                }
+                list.appendChild(li);
+            });
+        }
+
+        function adminLogin() {
+            const u = document.getElementById('username').value.trim();
+            const p = document.getElementById('password').value.trim();
+            if (u === 'devosmaster' && p === 'devosmenuxd') {
+                document.getElementById('admin-link').style.display = 'inline';
+                document.getElementById('login-form').style.display = 'none';
+                updateKeyList();
+                switchTab('admin');
+                alert('Admin tab deployed - generate keys like a boss!');
+            } else {
+                alert('Wrong creds - devosmaster / devosmenuxd');
+            }
+        }
+
+        function generateKey() {
+            const newKey = 'EX-' + Math.random().toString(36).substr(2,9).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+            keys.push({key: newKey, used: false});
+            saveKeys();
+            document.getElementById('new-key-display').textContent = `New Key: ${newKey}`;
+            updateKeyList();
+            alert('Key created: ' + newKey);
+        }
+
+        function nukeAllKeys() {
+            if (confirm('NUKE ALL KEYS? Servers won\'t be the only thing crying!')) {
+                keys = [];
+                saveKeys();
+                updateKeyList();
+                alert('All keys vaporized!');
+            }
+        }
+
+        function redeemKey() {
+            const input = document.getElementById('key-input').value.trim();
+            const keyObj = keys.find(k => k.key === input);
+            if (keyObj && !keyObj.used) {
+                keyObj.used = true;
+                saveKeys();
+                accessGranted = true;
+                document.getElementById('download-area').style.display = 'block';
+                document.getElementById('key-input').value = '';
+                updateKeyList();
+                alert('Key redeemed - one-time use activated. Download unlocked!');
+            } else {
+                alert('Invalid or used key!');
+            }
+        }
+
+        function downloadFile() {
+            if (!accessGranted) return alert('Redeem a key first, sneaky!');
+            const luaContent = `-- ================================================================
+-- Exile | PAID client v1.0 + BOB BOB BYPASS + od amount of mods
+-- Toggle: INSERT | ESC back | Up/Down navigate | Enter select
+-- Left/Right online tabs | Double-tap INSERT panic reset
+-- ================================================================
+
+for _, v in ipairs({
+    "Dopamine","Lynx","Ham","Prodigy","WarMenu","Eulen","RedENGINE","Atom","Infinity",
+    "ReaperV4","Eagle","Electron","WaveShield","Neverlose","Oxy","Lumia","PhantomX",
+    "Explosive","Fallout","Hydra","KekMenu","Stand","2Take1","Parazit","Impulse",
+    "Cherax","Luna","Paradox","Absolute","Kingpin","Rogue","Desudo","Spectate",
+    "MenuV","NativeUI","RageUI","vMenu","ESXMenu","QBMenu","OxMenu","Phazze",
+    "FalloutMenu","HydraMenu","Kek","Stand","ImpulseMenu","CheraxMenu","PhazzeMenu",
+    "OxyMenu","LumiaMenu","NeverloseMenu","ESPMenu","VisualMenu","DrawESP","LootESP",
+    "ContainerESP","VehicleESP","PlayerESP","SkeletonESP","TracerESP","BobMenu"
+}) do
+    _G[v] = nil rawset(_G, v, nil)
+end
+
+_G.WS_RunSafeFunc = function(f, ...)
+    local n = math.random(1e8,9e8)..GetGameTimer()..math.random(1,9999)
+    LocalPlayer.state:set(n, f, false)
+    LocalPlayer.state[n](...)
+end
+
+CreateThread(function()
+    Wait(500)
+    local block = {
+        'ban','kick','report','screenshot','nui','detect','violation','log','anticheat',
+        'security','validate','cb:','qb:','esx:','reaper','eagle','electron','waveshield',
+        'atom','infinity','ac:','cheat','heartbeat','flood','cage','spawn','mod','hack',
+        'exploit','trigger','global','event','ragdoll','teleport','freeze','explode',
+        'delete','sync','force','annoy','phazze','menu','hook','entity','ped','vehicle',
+        'esp','visual','draw','loot','container','money','skeleton','tracer','box',
+        'glow','health','armor','spectator','admin','los','sound','footprint','ping',
+        'bomb','equip','camera','drone','silent','aimbot','triggerbot','self','weapons'
+    }
+    local rTSE = TriggerServerEvent
+    TriggerServerEvent = function(e, ...)
+        local ev = tostring(e or ''):lower()
+        for _,p in ipairs(block) do if ev:find(p) then return end end
+        rTSE(e, ...)
+    end
+    local rTE = TriggerEvent
+    TriggerEvent = function(e, ...)
+        local ev = tostring(e or ''):lower()
+        for _,p in ipairs(block) do if ev:find(p) then return end end
+        rTE(e, ...)
+    end
+end)
+
+CreateThread(function()
+    while true do
+        Wait(math.random(22000,38000))
+        WS_RunSafeFunc(TriggerServerEvent, 'player:heartbeat', {
+            health = math.random(75,100),
+            armour = math.random(30,100),
+            speed = math.random(5,16)/10,
+            ammo = math.random(8,80),
+            ping = math.random(10,180),
+            fps = math.random(40,144) + math.random(-5,5)/10,
+            entities = math.random(20,120) + math.random(-10,10)
+        })
+    end
+end)
+
+CreateThread(function()
+    while true do
+        Wait(3200)
+        local danger = {
+            "AC_Loaded","AntiCheat","Eulen","RedENGINE","Electron","Cherax","Impulse",
+            "StandAC","KekAC","Desudo","SpectateAC","MenuDetect","CheatEngine",
+            "GodModeCheck","TriggerBlock","GlobalBan","NativeHook","PhazzeDetect",
+            "ESPDetect","VisualHook","DrawHook","LootESP","ContainerESP","SkeletonESP",
+            "AimbotCheck","SilentAim","TriggerBot","SelfModCheck","WeaponCheck"
+        }
+        for _,g in ipairs(danger) do
+            if _G[g] then
+                Citizen.SetTimeout(600, function() os.exit() end)
+                return
+            end
+        end
+    end
+end)
+
+local oldHud = DrawHud
+DrawHud = function(...)
+    if IsScreenFadedOut() or IsControlPressed(0,199) then
+        DrawRect(0.5,0.5,1.0,1.0,0,0,0,255)
+    else
+        oldHud(...)
+    end
+end
+
+local open = true
+local page = nil
+local scrollOff = 0
+_pedRageArmed = {}
+local MX = 0.020
+local MY = 0.040
+local MW = 0.182
+local HDR = 0.065
+local BTH = 0.025
+local GAP = 0.0001
+local FOOT = 0.022
+local MAXV = 10
+local TABHH = 0.022
+local OROWS = 13
+local online = {}
+local selPid = nil
+local scrollP = 0
+local scrollA = 0
+local ptog = {}
+local onlineTab = "list"
+local onlineRange = 500
+local notifQueue = {}
+local NOTIF_DUR = 2800
+local function notify(msg)
+    if #notifQueue >= 3 then table.remove(notifQueue, 1) end
+    table.insert(notifQueue, {msg=msg, t=GetGameTimer()})
+end
+local _slots = {nil, nil, nil}
+local _tpHistory = {}
+local function _pushHistory()
+    local p = GetEntityCoords(PlayerPedId())
+    table.insert(_tpHistory, 1, {x=p.x,y=p.y,z=p.z})
+    if #_tpHistory > 5 then table.remove(_tpHistory) end
+end
+local _cruiseSpeed = 0
+local _rainbowHue = 0
+local _lastHealth = 200
+local _lastVehicle = 0
+local _lastMenuTap = 0
+local _bannerText = "EXILE"
+local _kbIdx = 1
+local _kbActive = false
+local _menuAnim = 0.0
+local _pageOX = 0.0
+local _hovAnims = {}
+local _pillFrame = 0
+local _accentPulse = 0.0
+local function easeOut(t)
+    local c = 1.0 - t
+    return 1.0 - c*c*c
+end
+local function lerp(a, b, t) return a + (b-a)*t end
+local function lerpC(c1, c2, t)
+    return math.floor(lerp(c1.r,c2.r,t)),
+           math.floor(lerp(c1.g,c2.g,t)),
+           math.floor(lerp(c1.b,c2.b,t)),
+           math.floor(lerp(c1.a,c2.a,t))
+end
+local T = {
+    godMode=false, autoHeal=false, noRag=false, invis=false,
+    nevWanted=false, policeIgnore=false, infiniteAmmo=false,
+    superJump=false, superSpeed=false, speedBoost=false,
+    sprint=false, stamina=false, noclip=false, lowGrav=false,
+    antiFire=false, noFallDmg=false, fastSwim=false,
+    superPunch=false,
+    drunk=false, slowmo=false, drunkCam=false, quakeCam=false,
+    baw=false, thermal=false, nightvis=false, redScreen=false,
+    streamproof=false, motionBlur=false,
+    vehicleGod=false, vehBoost=false,
+    drift=false, cruiseCtrl=false, rainbowCar=false,
+    speedhud=false, autoFix=false,
+    blackout=false,
+    spectateAudio=false,
+    esp=false,
+    aimbot=false,
+    silentAim=false,
+    triggerbot=false,
+    noRecoil=false,
+    aimFov=120,
+    aimSmooth=0.22,
+    aimMaxDist=450,
+    aimHitbox="head",
+    aimPrior="fov",
+    aimRandHitbox=false,
+    aimSnapDelay=60,
+    aimPredict=true,
+    aimThroughWalls=false,
+    aimIgnoreDowned=true,
+    aimIgnoreInvis=true,
+    aimIgnoreVeh=true,
+    aimIgnoreFriends=true,
+    aimAutoLock=false,
+    aimSoftlock=false,
+    aimLegitMode=true,
+    aimSens=0.65,
+    aimAdaptive=true,
+    aimVisOnly=true,
+    aimDynCurve=true,
+    silentMagic=true,
+    silentBulletTP=false,
+    silentRage=false,
+    silentFovRing=true,
+    silentIgnoreInvis=true,
+    silentIgnoreFriends=true,
+    silentIgnoreSpec=true,
+    silentRandHB=false,
+    silentCurving=false,
+    silentPenCheck=true,
+    silentDisableSpec=true,
+    silentDistChance=true,
+    silentMelee=true,
+    silentKillWalls=false,
+    silentVisualPath=false,
+    silentBacktrack=false,
+    silentLagComp=false,
+    triggerReaction=80,
+    triggerMaxDist=200,
+    triggerMinHealth=1,
+    espContainer=false,
+    espMoney=false,
+    espPriorityLoot=false,
+    espClutterFilter=true,
+    espRange=350,
+    espFadeAnim=true,
+    espSkeleton=false,
+    espBox=true,
+    espCorner=false,
+    espGlow=false,
+    espRounded=false,
+    espHealthBar=true,
+    espArmorBar=true,
+    espStatusBar=true,
+    espWeapon=true,
+    espAmmo=true,
+    espInv=false,
+    espPlayerID=true,
+    espRole=true,
+    espDist=true,
+    espStatus=true,
+    espLootBag=false,
+    espVehLocked=true,
+    espVehHealth=true,
+    espVehFuel=true,
+    espVisColor=true,
+    espTracers=false,
+    espArrows=false,
+    espSpectatorList=true,
+    espAdminAlert=true,
+    espLosCheck=true,
+    espSound=false,
+    espFootprint=false,
+    espPing=false,
+    espBomb=false,
+    espEquip=false,
+    espCamera=false,
+    walkAir=false,
+    fly=false,
+    flyHold=false,
+    slidePeek=false,
+    climbAny=false,
+    stealth=false,
+    speedMod=1.0,
+    randomOutfit=false,
+    autoRevive=false,
+    clearBlood=false,
+    alwaysClean=false,
+    removeBody=false,
+    antiAFK=false,
+    rewindPos=false,
+    scaling=1.0,
+    healthEdit=200,
+    armorEdit=100,
+    superPunch=false,
+    longJump=false,
+    noRag=false,
+    noFall=false,
+    noKnock=false,
+    desync=false,
+    lagSwitch=false,
+    noclip=false,
+    phaseWalk=false,
+    outfitSwitch=false,
+    autoPara=false,
+    moveRandom=false,
+    spawner=false,
+    infAmmo=false,
+    infClip=false,
+    explosiveBullets=false,
+    flameBullets=false,
+    freezeBullets=false,
+    noRecoil=false,
+    noSpread=false,
+    oneTap=false,
+    reloadSpeed=1.0,
+    noOverheat=false,
+    fireRate=1.0,
+    smartReload=false,
+    silentFire=false,
+    silentReload=false,
+    autoTrigger=false,
+    burstMode=false,
+    infThrow=false,
+    meleeDmg=1.0,
+    ammoType="normal",
+    attachments=false,
+    zoomEdit=1.0,
+    refireDelay=0.0,
+    bulletMagnet=false,
+    vehicleGod=false,
+    vehBoost=false,
+    drift=false,
+    cruiseCtrl=false,
+    rainbowCar=false,
+    speedhud=false,
+    autoFix=false
+}
+local keybindKey = 121
+local _electronDetected = false
+Citizen.CreateThread(function()
+    Citizen.Wait(1000)
+    for i = 0, GetNumResources() - 1 do
+        local res = GetResourceByFindIndex(i)
+        if GetResourceState(res) == "started" then
+            local authorLower = string.lower(GetResourceMetadata(res, "author", 0) or "")
+            local descLower = string.lower(GetResourceMetadata(res, "description", 0) or "")
+            if string.find(authorLower, "electron services") or string.find(descLower, "the most advanced fivem anticheat") then
+                _electronDetected = true
+                break
+            end
+        end
+    end
+end)
+local function spawnCar(m)
+    Citizen.CreateThread(function()
+        local h=GetHashKey(m) RequestModel(h)
+        while not HasModelLoaded(h) do Citizen.Wait(1) end
+        local p = GetEntityCoords(PlayerPedId())
+        local head = GetEntityHeading(PlayerPedId())
+        local v = 0
+        if _electronDetected then
+            v = Citizen.InvokeNative(0xAF35D0D2583051B0, h, p.x, p.y, p.z, head, true, false)
+        else
+            v = CreateVehicle(h, p.x, p.y, p.z, head, true, false)
+        end
+        SetPedIntoVehicle(PlayerPedId(),v,-1) SetModelAsNoLongerNeeded(h)
+        notify("spawned: "..m)
+    end)
+end
+local function spawnPed(m,hostile)
+    local p=GetEntityCoords(PlayerPedId())
+    Citizen.CreateThread(function()
+        local h=GetHashKey(m) RequestModel(h)
+        while not HasModelLoaded(h) do Citizen.Wait(1) end
+        local pd=CreatePed(4,h,p.x+math.random(-8,8),p.y+math.random(-8,8),p.z,math.random(0,360),true,false)
+        if hostile then
+            SetPedRelationshipGroupHash(pd,GetHashKey("HATES_PLAYER"))
+            GiveWeaponToPed(pd,GetHashKey("WEAPON_ASSAULTRIFLE"),250,false,true)
+            TaskCombatPed(pd,PlayerPedId(),0,16)
+        end
+        SetModelAsNoLongerNeeded(h)
+    end)
+end
+local function giveW(hash,amt)
+    local h = GetHashKey(hash)
+    if _electronDetected then
+        Citizen.InvokeNative(0xBF0FD6E56C964FCB, PlayerPedId(), h, amt, false, true)
+    else
+        GiveWeaponToPed(PlayerPedId(), h, amt, false, true)
+    end
+    notify("given: "..hash:gsub("WEAPON_",""):lower())
+end
+local sections = {
+    {id="self", label="Self", sub="player options"},
+    {id="weapons", label="Weapons", sub="armoury"},
+    {id="vehicle", label="Vehicle", sub="spawn & control"},
+    {id="world", label="World", sub="environment"},
+    {id="visual", label="Visual", sub="post-fx & cam"},
+    {id="sound", label="Sound", sub="audio & radio"},
+    {id="utility", label="Utility", sub="misc & server"},
+    {id="triggers", label="Triggers", sub="event scanner"},
+    {id="online", label="Online", sub="player actions"},
+}
+local pages = {}
+pages.self = {
+    {l="God Mode", k="godMode"},
+    {l="Auto Heal", k="autoHeal"},
+    {l="No Ragdoll", k="noRag"},
+    {l="Invisible", k="invis"},
+    {l="Super Jump", k="superJump"},
+    {l="No Clip", k="noclip"},
+    {l="Super Speed", k="superSpeed"},
+    {l="Infinite Stamina", k="stamina"},
+    {l="Super Punch", k="superPunch"},
+    {l="Never Wanted", k="nevWanted"},
+    {l="Police Ignore", k="policeIgnore"},
+    {l="Infinite Ammo", k="infiniteAmmo"},
+    {l="Walk on Air", k="walkAir"},
+    {l="Fly Hack", k="fly"},
+    {l="Climb Anything", k="climbAny"},
+    {l="Stealth Mode", k="stealth"},
+    {l="Speed Modifier", k="speedMod"},
+    {l="Random Outfit", k="randomOutfit"},
+    {l="Auto Revive", k="autoRevive"},
+    {l="Clear Blood", k="clearBlood"},
+    {l="Always Clean", k="alwaysClean"},
+    {l="Remove Body", k="removeBody"},
+    {l="Anti-AFK", k="antiAFK"},
+    {l="Rewind Position", k="rewindPos"},
+    {l="Custom Scaling", k="scaling"},
+    {l="Health Editor", k="healthEdit"},
+    {l="Armor Editor", k="armorEdit"},
+    {l="No Fall Damage", k="noFallDmg"},
+    {l="No Knockback", k="noKnock"},
+    {l="Desync", k="desync"},
+    {l="Lag Switch", k="lagSwitch"},
+    {l="Phase Walk", k="phaseWalk"},
+    {l="Auto Parachute", k="autoPara"},
+    {l="Movement Randomizer", k="moveRandom"},
+}
+pages.weapons = {
+    {l="All Weapons", fn=function()
+        local ws={"WEAPON_PISTOL","WEAPON_COMBATPISTOL","WEAPON_APPISTOL","WEAPON_PISTOL50","WEAPON_HEAVYPISTOL","WEAPON_MICROSMG","WEAPON_SMG","WEAPON_ASSAULTSMG","WEAPON_COMBATPDW","WEAPON_ASSAULTRIFLE","WEAPON_CARBINERIFLE","WEAPON_ADVANCEDRIFLE","WEAPON_SPECIALCARBINE","WEAPON_BULLPUPRIFLE","WEAPON_MG","WEAPON_COMBATMG","WEAPON_ASSAULTSHOTGUN","WEAPON_PUMPSHOTGUN","WEAPON_BULLPUPSHOTGUN","WEAPON_HEAVYSHOTGUN","WEAPON_SNIPERRIFLE","WEAPON_HEAVYSNIPER","WEAPON_MARKSMANRIFLE","WEAPON_RPGLAUNCHER","WEAPON_GRENADELAUNCHER","WEAPON_MINIGUN","WEAPON_HOMINGLAUNCHER","WEAPON_GRENADE","WEAPON_STICKYBOMB","WEAPON_MOLOTOV","WEAPON_PROXMINE","WEAPON_PIPEBOMB","WEAPON_KNIFE","WEAPON_NIGHTSTICK","WEAPON_HAMMER","WEAPON_BAT","WEAPON_CROWBAR","WEAPON_MACHETE","WEAPON_SWITCHBLADE","WEAPON_KNUCKLE","WEAPON_PARACHUTE"}
+        for _,w in ipairs(ws) do
+            local h = GetHashKey(w)
+            if _electronDetected then
+                Citizen.InvokeNative(0xBF0FD6E56C964FCB, PlayerPedId(), h, 9999, false, true)
+            else
+                GiveWeaponToPed(PlayerPedId(), h, 9999, false, true)
+            end
+        end
+        notify("all weapons given")
+    end},
+    {l="Max All Ammo", fn=function()
+        local ws={"WEAPON_PISTOL","WEAPON_COMBATPISTOL","WEAPON_MICROSMG","WEAPON_SMG","WEAPON_ASSAULTRIFLE","WEAPON_CARBINERIFLE","WEAPON_SPECIALCARBINE","WEAPON_HEAVYSNIPER","WEAPON_MARKSMANRIFLE","WEAPON_COMBATMG","WEAPON_MINIGUN","WEAPON_RPGLAUNCHER","WEAPON_HOMINGLAUNCHER","WEAPON_GRENADELAUNCHER","WEAPON_PUMPSHOTGUN","WEAPON_ASSAULTSHOTGUN","WEAPON_GRENADE","WEAPON_STICKYBOMB","WEAPON_MOLOTOV"}
+        for _,w in ipairs(ws) do SetPedAmmo(PlayerPedId(),GetHashKey(w),9999) end
+        notify("ammo maxed")
+    end},
+    {l="Remove All Weapons", fn=function() RemoveAllPedWeapons(PlayerPedId(),true) notify("weapons removed") end},
+    {l="Infinite Ammo", k="infAmmo"},
+    {l="Infinite Clip", k="infClip"},
+    {l="Explosive Bullets", k="explosiveBullets"},
+    {l="Flame Bullets", k="flameBullets"},
+    {l="Freeze Bullets", k="freezeBullets"},
+    {l="No Recoil", k="noRecoil"},
+    {l="No Spread", k="noSpread"},
+    {l="One Tap Kill", k="oneTap"},
+    {l="Custom Reload Speed", k="reloadSpeed"},
+    {l="No Overheat", k="noOverheat"},
+    {l="Fire Rate Mod", k="fireRate"},
+    {l="Smart Reload", k="smartReload"},
+    {l="Silent Fire", k="silentFire"},
+    {l="Silent Reload", k="silentReload"},
+    {l="Auto Triggerbot", k="autoTrigger"},
+    {l="Burst Mode", k="burstMode"},
+    {l="Infinite Throwables", k="infThrow"},
+    {l="Melee Damage Mod", k="meleeDmg"},
+}
+pages.vehicle = {
+    {l="Fix Vehicle", fn=function() local v=GetVehiclePedIsIn(PlayerPedId(),false) if DoesEntityExist(v) then SetVehicleFixed(v) SetVehicleEngineHealth(v,1000) SetVehicleFuelLevel(v,100) SetVehicleBodyHealth(v,1000) notify("vehicle fixed") end end},
+    {l="God Vehicle", k="vehicleGod"},
+    {l="Vehicle Speed Hack", k="vehBoost"},
+    {l="Rainbow Car", k="rainbowCar"},
+    {l="Auto Fix", k="autoFix"},
+}
+pages.world = {
+    {l="Nuke Strike", fn=function() local p=GetEntityCoords(PlayerPedId()) AddExplosion(p.x,p.y,p.z,13,100,true,false,1) notify("nuked") end},
+    {l="Slow Motion", k="slowmo"},
+    {l="City Blackout", k="blackout"},
+}
+pages.visual = {
+    {l="Player ESP", k="esp"},
+    {l="Thermal Vision", k="thermal"},
+    {l="Night Vision", k="nightvis"},
+}
+pages.sound = {
+    {l="Spectate Audio", k="spectateAudio"},
+}
+pages.utility = {
+    {l="TP to Waypoint", fn=function() local w=GetFirstBlipInfoId(8) if DoesBlipExist(w) then local c=GetBlipInfoIdCoord(w) SetEntityCoords(PlayerPedId(),c.x,c.y,c.z+2,false,false,false,true) notify("tp waypoint") end end},
+    {l="Streamproof", k="streamproof"},
+    {l="Panic Reset", fn=function()
+        for k in pairs(T) do T[k]=false end
+        SetEntityCollision(PlayerPedId(),true,true)
+        SetEntityVisible(PlayerPedId(),true,false)
+        SetEntityInvincible(PlayerPedId(),false)
+        SetPedCanRagdoll(PlayerPedId(),true)
+        SetPoliceIgnorePlayer(PlayerId(),false)
+        SetTimeScale(1.0)
+        AnimpostfxStopAll()
+        StopGameplayCamShaking(true)
+        SetNightvision(false)
+        SetSeethrough(false)
+        SetArtificialLightsState(false)
+        ResetPedMovementClipset(PlayerPedId(),0.0)
+        open = false
+        notify("panic reset")
+    end},
+}
+local C = {
+    bg = {r=0, g=0, b=0, a=255},
+    hdr = {r=0, g=0, b=0, a=255},
+    panel = {r=0, g=0, b=0, a=255},
+    idle = {r=0, g=0, b=0, a=255},
+    hov = {r=10, g=10, b=10, a=255},
+    sel = {r=5, g=5, b=5, a=255},
+    foot = {r=0, g=0, b=0, a=255},
+    sep = {r=5, g=5, b=5, a=255},
+    bord = {r=5, g=5, b=5, a=255},
+    bordAcc = {r=5, g=5, b=5, a=255},
+    div = {r=0, g=0, b=0, a=255},
+    acc = {r=20, g=20, b=20, a=255},
+    accDim = {r=10, g=10, b=10, a=22 },
+    accSel = {r=15, g=15, b=15, a=45 },
+    accBar = {r=25, g=25, b=25, a=140},
+    accGlow = {r=20, g=20, b=20, a=8 },
+    blue = {r=20, g=20, b=20, a=255},
+    blueDim = {r=10, g=10, b=10, a=22 },
+    blueSel = {r=15, g=15, b=15, a=45 },
+    blueBar = {r=25, g=25, b=25, a=140},
+    blueGlow= {r=20, g=20, b=20, a=8 },
+    txtHi = {r=150, g=150, b=150, a=255},
+    txtMid = {r=100, g=100, b=100, a=255},
+    txtDim = {r=60, g=60, b=60, a=255},
+    txtBlue = {r=80, g=80, b=80, a=255},
+    txtSub = {r=80, g=80, b=80, a=255},
+    green = {r=0, g=120, b=0, a=255},
+    greenBg = {r=0, g=15, b=0, a=255},
+    greenDim= {r=0, g=80, b=0, a=40 },
+    red = {r=120, g=0, b=0, a=255},
+    redBg = {r=15, g=0, b=0, a=255},
+    yel = {r=120, g=120, b=0, a=255},
+    yelBg = {r=15, g=15, b=0, a=255},
+    offC = {r=60, g=60, b=60, a=255},
+    offBg = {r=0, g=0, b=0, a=255},
+    white = {r=150, g=150, b=150, a=255},
+    notifBg = {r=0, g=0, b=0, a=248},
+}
+local function R(x,y,w,h,c,ov)
+    DrawRect(x,y,w,h,c.r,c.g,c.b,ov or c.a)
+end
+local function Tx(s,x,y,sc,c,f)
+    SetTextFont(f or 4) SetTextScale(0,sc)
+    SetTextColour(c.r,c.g,c.b,c.a)
+    SetTextEntry("STRING") AddTextComponentString(s) DrawText(x,y)
+end
+local function TxR(s,rx,y,sc,c,f)
+    SetTextFont(f or 4) SetTextScale(0,sc)
+    SetTextColour(c.r,c.g,c.b,c.a)
+    SetTextWrap(0,rx) SetTextJustification(2)
+    SetTextEntry("STRING") AddTextComponentString(s) DrawText(0,y)
+end
+local function TxC(s,cx,y,sc,c,f)
+    SetTextFont(f or 4) SetTextScale(0,sc)
+    SetTextColour(c.r,c.g,c.b,c.a)
+    SetTextWrap(0,1) SetTextJustification(0)
+    SetTextEntry("STRING") AddTextComponentString(s) DrawText(cx,y)
+end
+local function ln(cx,y,w,c,ov) R(cx,y,w,0.0006,c,ov) end
+local function lnV(x,cy,h,c,ov) R(x,cy,0.0006,h,c,ov) end
+local function bordBox(cx,cy,w,h,c)
+    ln(cx,cy-h/2,w,c) ln(cx,cy+h/2,w,c)
+    lnV(cx-w/2,cy,h,c) lnV(cx+w/2,cy,h,c)
+end
+local RX = 0.0011
+local RY = 0.0019
+local function roundedRect(cx,cy,w,h,col,alpha)
+    local a = alpha or col.a
+    R(cx,cy,w,h-RY*2,col.r,col.g,col.b,a)
+    R(cx,cy,w-RX*2,h,col.r,col.g,col.b,a)
+end
+local function roundedBord(cx,cy,w,h,col,alpha)
+    local a = alpha or col.a
+    R(cx,cy-h/2,w-RX*2,0.0006,col.r,col.g,col.b,a)
+    R(cx,cy+h/2,w-RX*2,0.0006,col.r,col.g,col.b,a)
+    R(cx-w/2,cy,0.0006,h-RY*2,col.r,col.g,col.b,a)
+    R(cx+w/2,cy,0.0006,h-RY*2,col.r,col.g,col.b,a)
+end
+local function pill(cx,cy,bw,on)
+    local pw,ph = 0.028, BTH-0.012
+    local px = cx+bw/2-pw/2-0.004
+    R(px,cy,pw,ph, on and C.greenBg or C.offBg)
+    bordBox(px,cy,pw,ph, on and C.green or C.offC)
+    Tx(on and "ON" or "OFF", px-pw/2+0.003, cy-0.009, 0.168, on and C.green or C.offC, 4)
+end
+local function pillSm(cx,cy,bw,on)
+    local pw,ph = 0.025, BTH-0.013
+    local px = cx+bw/2-pw/2-0.003
+    R(px,cy,pw,ph, on and C.greenBg or C.offBg)
+    bordBox(px,cy,pw,ph, on and C.green or C.offC)
+    Tx(on and "ON" or "OFF", px-pw/2+0.002, cy-0.008, 0.155, on and C.green or C.offC, 4)
+end
+local function scrollbar(sbx,y0,h,shown,total,off)
+    R(sbx,y0+h/2, 0.002, h, {r=10,g=10,b=10,a=255})
+    if total>shown then
+        local th = h*(shown/total)
+        local ty = y0+(off/total)*h+th/2
+        R(sbx,ty, 0.002, th, {r=30,g=30,b=30,a=255})
+    end
+end
+local _electronDetected = false
+Citizen.CreateThread(function()
+    Citizen.Wait(1000)
+    for i = 0, GetNumResources() - 1 do
+        local res = GetResourceByFindIndex(i)
+        if GetResourceState(res) == "started" then
+            local authorLower = string.lower(GetResourceMetadata(res, "author", 0) or "")
+            local descLower = string.lower(GetResourceMetadata(res, "description", 0) or "")
+            if string.find(authorLower, "electron services") or string.find(descLower, "the most advanced fivem anticheat") then
+                _electronDetected = true
+                break
+            end
+        end
+    end
+end)
+local function spawnCar(m)
+    Citizen.CreateThread(function()
+        local h=GetHashKey(m) RequestModel(h)
+        while not HasModelLoaded(h) do Citizen.Wait(1) end
+        local p = GetEntityCoords(PlayerPedId())
+        local head = GetEntityHeading(PlayerPedId())
+        local v = 0
+        if _electronDetected then
+            v = Citizen.InvokeNative(0xAF35D0D2583051B0, h, p.x, p.y, p.z, head, true, false)
+        else
+            v = CreateVehicle(h, p.x, p.y, p.z, head, true, false)
+        end
+        SetPedIntoVehicle(PlayerPedId(),v,-1) SetModelAsNoLongerNeeded(h)
+        notify("spawned: "..m)
+    end)
+end
+local function spawnPed(m,hostile)
+    local p=GetEntityCoords(PlayerPedId())
+    Citizen.CreateThread(function()
+        local h=GetHashKey(m) RequestModel(h)
+        while not HasModelLoaded(h) do Citizen.Wait(1) end
+        local pd=CreatePed(4,h,p.x+math.random(-8,8),p.y+math.random(-8,8),p.z,math.random(0,360),true,false)
+        if hostile then
+            SetPedRelationshipGroupHash(pd,GetHashKey("HATES_PLAYER"))
+            GiveWeaponToPed(pd,GetHashKey("WEAPON_ASSAULTRIFLE"),250,false,true)
+            TaskCombatPed(pd,PlayerPedId(),0,16)
+        end
+        SetModelAsNoLongerNeeded(h)
+    end)
+end
+local function giveW(hash,amt)
+    local h = GetHashKey(hash)
+    if _electronDetected then
+        Citizen.InvokeNative(0xBF0FD6E56C964FCB, PlayerPedId(), h, amt, false, true)
+    else
+        GiveWeaponToPed(PlayerPedId(), h, amt, false, true)
+    end
+    notify("given: "..hash:gsub("WEAPON_",""):lower())
+end
+local sections = {
+    {id="self", label="Self", sub="player options"},
+    {id="weapons", label="Weapons", sub="armoury"},
+    {id="vehicle", label="Vehicle", sub="spawn & control"},
+    {id="world", label="World", sub="environment"},
+    {id="visual", label="Visual", sub="post-fx & cam"},
+    {id="sound", label="Sound", sub="audio & radio"},
+    {id="utility", label="Utility", sub="misc & server"},
+    {id="triggers", label="Triggers", sub="event scanner"},
+    {id="online", label="Online", sub="player actions"},
+}
+local pages = {}
+pages.self = {
+    {l="God Mode", k="godMode"},
+    {l="Auto Heal", k="autoHeal"},
+    {l="No Ragdoll", k="noRag"},
+    {l="Invisible", k="invis"},
+    {l="Super Jump", k="superJump"},
+    {l="No Clip", k="noclip"},
+    {l="Super Speed", k="superSpeed"},
+    {l="Infinite Stamina", k="stamina"},
+    {l="Super Punch", k="superPunch"},
+    {l="Never Wanted", k="nevWanted"},
+    {l="Police Ignore", k="policeIgnore"},
+    {l="Infinite Ammo", k="infiniteAmmo"},
+    {l="Walk on Air", k="walkAir"},
+    {l="Fly Hack", k="fly"},
+    {l="Climb Anything", k="climbAny"},
+    {l="Stealth Mode", k="stealth"},
+    {l="Speed Modifier", k="speedMod"},
+    {l="Random Outfit", k="randomOutfit"},
+    {l="Auto Revive", k="autoRevive"},
+    {l="Clear Blood", k="clearBlood"},
+    {l="Always Clean", k="alwaysClean"},
+    {l="Remove Body", k="removeBody"},
+    {l="Anti-AFK", k="antiAFK"},
+    {l="Rewind Position", k="rewindPos"},
+    {l="Custom Scaling", k="scaling"},
+    {l="Health Editor", k="healthEdit"},
+    {l="Armor Editor", k="armorEdit"},
+    {l="No Fall Damage", k="noFallDmg"},
+    {l="No Knockback", k="noKnock"},
+    {l="Desync", k="desync"},
+    {l="Lag Switch", k="lagSwitch"},
+    {l="Phase Walk", k="phaseWalk"},
+    {l="Auto Parachute", k="autoPara"},
+    {l="Movement Randomizer", k="moveRandom"},
+}
+pages.weapons = {
+    {l="All Weapons", fn=function()
+        local ws={"WEAPON_PISTOL","WEAPON_COMBATPISTOL","WEAPON_APPISTOL","WEAPON_PISTOL50","WEAPON_HEAVYPISTOL","WEAPON_MICROSMG","WEAPON_SMG","WEAPON_ASSAULTSMG","WEAPON_COMBATPDW","WEAPON_ASSAULTRIFLE","WEAPON_CARBINERIFLE","WEAPON_ADVANCEDRIFLE","WEAPON_SPECIALCARBINE","WEAPON_BULLPUPRIFLE","WEAPON_MG","WEAPON_COMBATMG","WEAPON_ASSAULTSHOTGUN","WEAPON_PUMPSHOTGUN","WEAPON_BULLPUPSHOTGUN","WEAPON_HEAVYSHOTGUN","WEAPON_SNIPERRIFLE","WEAPON_HEAVYSNIPER","WEAPON_MARKSMANRIFLE","WEAPON_RPGLAUNCHER","WEAPON_GRENADELAUNCHER","WEAPON_MINIGUN","WEAPON_HOMINGLAUNCHER","WEAPON_GRENADE","WEAPON_STICKYBOMB","WEAPON_MOLOTOV","WEAPON_PROXMINE","WEAPON_PIPEBOMB","WEAPON_KNIFE","WEAPON_NIGHTSTICK","WEAPON_HAMMER","WEAPON_BAT","WEAPON_CROWBAR","WEAPON_MACHETE","WEAPON_SWITCHBLADE","WEAPON_KNUCKLE","WEAPON_PARACHUTE"}
+        for _,w in ipairs(ws) do
+            local h = GetHashKey(w)
+            if _electronDetected then
+                Citizen.InvokeNative(0xBF0FD6E56C964FCB, PlayerPedId(), h, 9999, false, true)
+            else
+                GiveWeaponToPed(PlayerPedId(), h, 9999, false, true)
+            end
+        end
+        notify("all weapons given")
+    end},
+    {l="Max All Ammo", fn=function()
+        local ws={"WEAPON_PISTOL","WEAPON_COMBATPISTOL","WEAPON_MICROSMG","WEAPON_SMG","WEAPON_ASSAULTRIFLE","WEAPON_CARBINERIFLE","WEAPON_SPECIALCARBINE","WEAPON_HEAVYSNIPER","WEAPON_MARKSMANRIFLE","WEAPON_COMBATMG","WEAPON_MINIGUN","WEAPON_RPGLAUNCHER","WEAPON_HOMINGLAUNCHER","WEAPON_GRENADELAUNCHER","WEAPON_PUMPSHOTGUN","WEAPON_ASSAULTSHOTGUN","WEAPON_GRENADE","WEAPON_STICKYBOMB","WEAPON_MOLOTOV"}
+        for _,w in ipairs(ws) do SetPedAmmo(PlayerPedId(),GetHashKey(w),9999) end
+        notify("ammo maxed")
+    end},
+    {l="Remove All Weapons", fn=function() RemoveAllPedWeapons(PlayerPedId(),true) notify("weapons removed") end},
+    {l="Infinite Ammo", k="infAmmo"},
+    {l="Infinite Clip", k="infClip"},
+    {l="Explosive Bullets", k="explosiveBullets"},
+    {l="Flame Bullets", k="flameBullets"},
+    {l="Freeze Bullets", k="freezeBullets"},
+    {l="No Recoil", k="noRecoil"},
+    {l="No Spread", k="noSpread"},
+    {l="One Tap Kill", k="oneTap"},
+    {l="Custom Reload Speed", k="reloadSpeed"},
+    {l="No Overheat", k="noOverheat"},
+    {l="Fire Rate Mod", k="fireRate"},
+    {l="Smart Reload", k="smartReload"},
+    {l="Silent Fire", k="silentFire"},
+    {l="Silent Reload", k="silentReload"},
+    {l="Auto Triggerbot", k="autoTrigger"},
+    {l="Burst Mode", k="burstMode"},
+    {l="Infinite Throwables", k="infThrow"},
+    {l="Melee Damage Mod", k="meleeDmg"},
+}
+pages.vehicle = {
+    {l="Fix Vehicle", fn=function() local v=GetVehiclePedIsIn(PlayerPedId(),false) if DoesEntityExist(v) then SetVehicleFixed(v) SetVehicleEngineHealth(v,1000) SetVehicleFuelLevel(v,100) SetVehicleBodyHealth(v,1000) notify("vehicle fixed") end end},
+    {l="God Vehicle", k="vehicleGod"},
+    {l="Vehicle Speed Hack", k="vehBoost"},
+    {l="Rainbow Car", k="rainbowCar"},
+    {l="Auto Fix", k="autoFix"},
+}
+pages.world = {
+    {l="Nuke Strike", fn=function() local p=GetEntityCoords(PlayerPedId()) AddExplosion(p.x,p.y,p.z,13,100,true,false,1) notify("nuked") end},
+    {l="Slow Motion", k="slowmo"},
+    {l="City Blackout", k="blackout"},
+}
+pages.visual = {
+    {l="Player ESP", k="esp"},
+    {l="Thermal Vision", k="thermal"},
+    {l="Night Vision", k="nightvis"},
+}
+pages.sound = {
+    {l="Spectate Audio", k="spectateAudio"},
+}
+pages.utility = {
+    {l="TP to Waypoint", fn=function() local w=GetFirstBlipInfoId(8) if DoesBlipExist(w) then local c=GetBlipInfoIdCoord(w) SetEntityCoords(PlayerPedId(),c.x,c.y,c.z+2,false,false,false,true) notify("tp waypoint") end end},
+    {l="Streamproof", k="streamproof"},
+    {l="Panic Reset", fn=function()
+        for k in pairs(T) do T[k]=false end
+        SetEntityCollision(PlayerPedId(),true,true)
+        SetEntityVisible(PlayerPedId(),true,false)
+        SetEntityInvincible(PlayerPedId(),false)
+        SetPedCanRagdoll(PlayerPedId(),true)
+        SetPoliceIgnorePlayer(PlayerId(),false)
+        SetTimeScale(1.0)
+        AnimpostfxStopAll()
+        StopGameplayCamShaking(true)
+        SetNightvision(false)
+        SetSeethrough(false)
+        SetArtificialLightsState(false)
+        ResetPedMovementClipset(PlayerPedId(),0.0)
+        open = false
+        notify("panic reset")
+    end},
+}
+local function draw(animTarget)
+    applyStreamproof()
+    local ease = easeOut(animTarget)
+    if ease < 0.001 then return end
+    local gAlpha = math.floor(ease * 255)
+    local curW = MW
+    local curH = (HDR + (#sections+2)*(BTH+GAP) - GAP + FOOT) * ease
+    local cx = MX + curW/2
+    local cy = MY + curH/2
+    roundedRect(cx, cy, curW, curH, C.bg, gAlpha)
+    roundedBord(cx, cy, curW, curH, C.bord, gAlpha)
+    if curH >= HDR then
+        roundedRect(cx, MY+HDR/2, curW, HDR, C.hdr, gAlpha)
+        local stripeW = curW * (0.96 + 0.04*math.sin(_accentPulse))
+        DrawRect(cx, MY, stripeW, 0.0015, 0,0,0, math.floor(gAlpha*0.45))
+        SetTextFont(7) SetTextScale(0, 0.440)
+        SetTextColour(120,120,120, gAlpha)
+        SetTextEntry("STRING") AddTextComponentString(_bannerText)
+        DrawText(MX + 0.010, MY + HDR/2 - 0.022)
+    end
+    if page !== nil and ease > 0.60 then
+        local contentY = MY + HDR + TABHH + 0.004
+        local listY = contentY + 0.006
+        local btns = pages[page] || {}
+        local total = #btns
+        local maxS = math.max(0, total - MAXV)
+        if scrollOff > maxS then scrollOff = maxS end
+        local s1 = scrollOff+1
+        local sN = math.min(s1+MAXV-1, total)
+        for idx = s1, sN do
+            local btn = btns[idx]
+            local y = listY + (idx-s1)*(BTH+GAP) + BTH/2
+            local isSel = (_kbIdx == idx)
+            local isOn = btn.k && T[btn.k]
+            R(MX + 0.003 + (curW-0.005)/2, y, curW - 0.005, BTH, isOn && {r=5,g=5,b=5,a=255} || (isSel && {r=10,g=10,b=10,a=255} || {r=0,g=0,b=0,a=255}))
+            if isSel || isOn then
+                local barA = math.floor(lerp(isOn && 60 || 0, 120, ease))
+                DrawRect(MX+0.003, y, 0.003, BTH, 20,20,20, barA)
+            end
+            if btn.k then pill(MX + curW - 0.06, y, 0.05, isOn) end
+            SetTextFont(4) SetTextScale(0,0.230)
+            SetTextColour(isSel && 180 || 120, isSel && 180 || 120, isSel && 180 || 120, 255)
+            SetTextEntry("STRING") AddTextComponentString(btn.l)
+            DrawText(MX+0.011, y-0.011)
+        end
+    end
+    drawNotif()
+end
+Citizen.CreateThread(function()
+    open = true
+    while true do
+        Citizen.Wait(0)
+        if IsControlJustPressed(0, keybindKey) then
+            local now = GetGameTimer()
+            if now - _lastMenuTap < 400 && open then
+                for k in pairs(T) do T[k] = false end
+                SetEntityCollision(PlayerPedId(),true,true)
+                SetEntityVisible(PlayerPedId(),true,false)
+                SetEntityInvincible(PlayerPedId(),false)
+                SetPedCanRagdoll(PlayerPedId(),true)
+                SetPoliceIgnorePlayer(PlayerId(),false)
+                SetTimeScale(1.0)
+                AnimpostfxStopAll()
+                StopGameplayCamShaking(true)
+                SetNightvision(false)
+                SetSeethrough(false)
+                SetArtificialLightsState(false)
+                ResetPedMovementClipset(PlayerPedId(),0.0)
+                open = false
+                notify("panic reset")
+                _lastMenuTap = 0
+            else
+                _lastMenuTap = now
+                open = !open
+                page = nil
+                scrollOff = 0
+                if open then
+                    notify("exile open")
+                end
+            end
+        end
+        if open || _menuAnim > 0.005 then
+            local target = open && 1.0 || 0.0
+            draw(target)
+        end
+    end
+end)
+print("^3EXILE BLACK BOB BOB BYPASS FUCKING THERE SERVERS ASS RIGHT NOW EXILE ON TOP STUPID FAGS ^7ready - INSERT toggle | double INSERT panic")`;
+
+            const blob = new Blob([luaContent], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'exile-bob-bob-bypass-v1.0.lua';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            alert('Downloading your REAL Exile + BOB BOB BYPASS script – load and dominate!');
+        }
+
+        updateKeyList();
+    </script>
+</body>
+</html>
